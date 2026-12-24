@@ -1,0 +1,34 @@
+name: Watch
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+    inputs:
+      pretend:
+        description: Pretend something is down
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  issues: write
+  actions: write
+concurrency: watch
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      OWNER: ${{ github.repository_owner }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check every address
+        env:
+          PRETEND: ${{ inputs.pretend }}
+        run: if [[ "$PRETEND" == true ]]; then echo '- Nothing really (this is a test): https://example.com answered 503' > down.txt; else ./check.sh > down.txt; fi; cat down.txt
+      - name: Tell the owner
+        run: ./report.sh < down.txt
+      - name: Keep the schedule on
+        # GitHub turns off schedules in a repository with no commits for 60 days.
+        run: gh api -X PUT "repos/$GH_REPO/actions/workflows/watch.yml/enable"

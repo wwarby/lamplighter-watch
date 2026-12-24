@@ -1,0 +1,6 @@
+# What it is | address. Each must answer 200.
+Lamplighter | https://go.wwarby.com/health
+Walker Pro's setup page | https://walker-pro.wwarby.com/setup/
+Walker Pro's setup code page | https://walker-pro.wwarby.com/code/
+Pacemaker's setup page | https://pacemaker.wwarby.com/setup/
+Pacemaker's setup code page | https://pacemaker.wwarby.com/code/
