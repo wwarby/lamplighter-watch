@@ -26,7 +26,13 @@ jobs:
       - name: Check every address
         env:
           PRETEND: ${{ inputs.pretend }}
-        run: if [[ "$PRETEND" == true ]]; then echo '- Nothing really (this is a test): https://example.com answered 503' > down.txt; else ./check.sh > down.txt; fi; cat down.txt
+        run: |
+          if [[ "$PRETEND" == true ]]; then
+            echo '- Nothing really (this is a test): https://example.com answered 503' > down.txt
+          else
+            ./check.sh > down.txt
+          fi
+          cat down.txt
       - name: Tell the owner
         run: ./report.sh < down.txt
       - name: Keep the schedule on
