@@ -20,7 +20,6 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      OWNER: ${{ github.repository_owner }}
     steps:
       - uses: actions/checkout@v7
       - name: Check every address
@@ -34,6 +33,9 @@ jobs:
           fi
           cat down.txt
       - name: Tell the owner
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          TO_EMAIL: ${{ secrets.TO_EMAIL }}
         run: ./report.sh < down.txt
       - name: Keep the schedule on
         # GitHub turns off schedules in a repository with no commits for 60 days.
