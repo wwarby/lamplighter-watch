@@ -40,3 +40,20 @@ jobs:
       - name: Keep the schedule on
         # GitHub turns off schedules in a repository with no commits for 60 days.
         run: gh api -X PUT "repos/$GH_REPO/actions/workflows/watch.yml/enable"
+  next:
+    # GitHub starts a schedule this frequent only a few times a day, so each run starts the next. The "pause" environment
+    # holds this job for 15 minutes without using a machine. The schedule only starts the chain again if it ever breaks.
+    needs: watch
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: pause
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Start the next check
+        # A run already waiting its turn carries the chain on, and a second would push it out.
+        run: |
+          waiting="$(gh api "repos/$GH_REPO/actions/runs?per_page=20" --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID and (.status == \"pending\" or .status == \"queued\"))] | length")"
+          if [[ "$waiting" == 0 ]]; then gh workflow run watch.yml; fi

@@ -5,3 +5,4 @@ The part of Lamplighter that runs outside Cloudflare. It checks a few addresses 
 - `addresses.txt`: what is checked
 - Try it: run the Watch workflow by hand with "Pretend something is down". The next run closes the issue.
 - Secrets: `RESEND_API_KEY` (a key that can only send) and `TO_EMAIL`
+- Each run starts the next after 15 minutes, held by the `pause` environment's wait timer, because GitHub starts schedules late or not at all. To stop the watch, disable the workflow.
