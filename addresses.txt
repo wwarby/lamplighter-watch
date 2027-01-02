@@ -1,4 +1,4 @@
-# What it is | address. Each must answer 200.
+# What it is | address. Each must answer 200, straight away or after a redirect: an old wwarby.com address stays here while watches still open it.
 Lamplighter | https://go.wwarby.com/health
 Walker Pro's setup page | https://walkerpro.unreasonablypopular.com/setup/
 Walker Pro's setup code page | https://walkerpro.unreasonablypopular.com/code/
