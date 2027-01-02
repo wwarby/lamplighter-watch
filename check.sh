@@ -7,7 +7,7 @@ while IFS='|' read -r name url; do
   name="$(trim <<<"$name")"; url="$(trim <<<"${url:-}")"
   [[ -z "$url" || "$name" == \#* ]] && continue
   for try in 1 2 3; do
-    status="$(curl -sS -o /dev/null -m 20 -w '%{http_code}' "$url" 2>/dev/null)"
+    status="$(curl -sSL -o /dev/null -m 20 -w '%{http_code}' "$url" 2>/dev/null)"
     [[ "$status" == 200 ]] && continue 2
     [[ "$try" == 3 ]] || sleep "${PAUSE:-60}"
   done
