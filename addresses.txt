@@ -1,9 +1,10 @@
 # What it is | address. Each must answer 200.
 Lamplighter | https://go.wwarby.com/health
-Walker Pro's setup page | https://walker-pro.wwarby.com/setup/
-Walker Pro's setup code page | https://walker-pro.wwarby.com/code/
+Walker Pro's setup page | https://walkerpro.unreasonablypopular.com/setup/
+Walker Pro's setup code page | https://walkerpro.unreasonablypopular.com/code/
 Pacemaker's setup page | https://pacemaker.wwarby.com/setup/
 Pacemaker's setup code page | https://pacemaker.wwarby.com/code/
 Runner Pro's setup page | https://runner-pro.wwarby.com/setup/
 Swimmer Pro's setup page | https://swimmer-pro.wwarby.com/setup/
 Cycler Pro's designer | https://cycler-pro.wwarby.com/designer/
+Walker Pro's old setup address | https://walker-pro.wwarby.com/setup/
